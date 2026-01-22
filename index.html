@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        select {
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+        
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #38a169;
+        }
+        
+        .btn-secondary {
+            background: #a0aec0;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #718096;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .form-row > * {
+            flex: 1;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .prompt-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 16px;
+            transition: box-shadow 0.3s;
+        }
+        
+        .prompt-card:hover {
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+        
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            gap: 16px;
+        }
+        
+        .prompt-title {
+            flex: 1;
+        }
+        
+        .prompt-title h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .tag-category {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .tag-normal {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+        
+        .prompt-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .icon-btn:hover {
+            opacity: 0.8;
+        }
+        
+        .btn-copy {
+            background: #d1fae5;
+            color: #047857;
+        }
+        
+        .btn-edit {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .prompt-text {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            color: #374151;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.6;
+        }
+        
+        .empty-state {
+            background: white;
+            padding: 60px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            color: #9ca3af;
+            font-size: 18px;
+        }
+        
+        .stats {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            color: #6b7280;
+            margin-top: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            .prompt-header {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Prompt Library</h1>
+            <p>Store and organize your best AI prompts</p>
+        </div>
+        
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-box" placeholder="Search prompts...">
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Writing">Writing</option>
+                <option value="Coding">Coding</option>
+                <option value="Analysis">Analysis</option>
+                <option value="Teaching">Teaching</option>
+                <option value="Research">Research</option>
+                <option value="Creative">Creative</option>
+                <option value="Other">Other</option>
+            </select>
+            <button class="btn btn-primary" onclick="toggleForm()">+ Add Prompt</button>
+        </div>
+        
+        <div id="formContainer" class="form-container hidden">
+            <h2 id="formTitle">Add New Prompt</h2>
+            <div class="form-group">
+                <input type="text" id="promptTitle" placeholder="Prompt Title">
+            </div>
+            <div class="form-group">
+                <textarea id="promptText" rows="4" placeholder="Enter your prompt here..."></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <select id="promptCategory">
+                        <option value="Writing">Writing</option>
+                        <option value="Coding">Coding</option>
+                        <option value="Analysis">Analysis</option>
+                        <option value="Teaching">Teaching</option>
+                        <option value="Research">Research</option>
+                        <option value="Creative">Creative</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="promptTags" placeholder="Tags (comma separated)">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-success" onclick="savePrompt()">Save</button>
+                <button class="btn btn-secondary" onclick="cancelForm()">Cancel</button>
+            </div>
+        </div>
+        
+        <div id="promptsList"></div>
+        
+        <div class="stats">
+            <span id="statsText">Total Prompts: 0 | Showing: 0</span>
+        </div>
+    </div>
+    
+    <script>
+        let prompts = [];
+        let editingId = null;
+        
+        // Initialize
+        function init() {
+            loadPrompts();
+            renderPrompts();
+            
+            document.getElementById('searchInput').addEventListener('input', renderPrompts);
+            document.getElementById('categoryFilter').addEventListener('change', renderPrompts);
+        }
+        
+        // Load prompts from localStorage
+        function loadPrompts() {
+            const saved = localStorage.getItem('aiPrompts');
+            if (saved) {
+                prompts = JSON.parse(saved);
+            } else {
+                prompts = [{
+                    id: Date.now(),
+                    title: 'Explain Complex Concepts Simply',
+                    prompt: 'Explain [TOPIC] as if I\'m a beginner. Use analogies and examples. Avoid jargon unless you explain it first.',
+                    category: 'Teaching',
+                    tags: 'education, simplify, beginner'
+                }];
+                saveToStorage();
+            }
+        }
+        
+        // Save to localStorage
+        function saveToStorage() {
+            localStorage.setItem('aiPrompts', JSON.stringify(prompts));
+        }
+        
+        // Toggle form
+        function toggleForm() {
+            const form = document.getElementById('formContainer');
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                document.getElementById('promptTitle').focus();
+            }
+        }
+        
+        // Cancel form
+        function cancelForm() {
+            document.getElementById('formContainer').classList.add('hidden');
+            editingId = null;
+            clearForm();
+        }
+        
+        // Clear form
+        function clearForm() {
+            document.getElementById('promptTitle').value = '';
+            document.getElementById('promptText').value = '';
+            document.getElementById('promptCategory').value = 'Writing';
+            document.getElementById('promptTags').value = '';
+            document.getElementById('formTitle').textContent = 'Add New Prompt';
+        }
+        
+        // Save prompt
+        function savePrompt() {
+            const title = document.getElementById('promptTitle').value.trim();
+            const text = document.getElementById('promptText').value.trim();
+            const category = document.getElementById('promptCategory').value;
+            const tags = document.getElementById('promptTags').value.trim();
+            
+            if (!title || !text) {
+                alert('Please fill in title and prompt text');
+                return;
+            }
+            
+            if (editingId) {
+                // Update existing
+                const index = prompts.findIndex(p => p.id === editingId);
+                prompts[index] = {
+                    ...prompts[index],
+                    title,
+                    prompt: text,
+                    category,
+                    tags
+                };
+                editingId = null;
+            } else {
+                // Add new
+                prompts.push({
+                    id: Date.now(),
+                    title,
+                    prompt: text,
+                    category,
+                    tags
+                });
+            }
+            
+            saveToStorage();
+            renderPrompts();
+            cancelForm();
+        }
+        
+        // Edit prompt
+        function editPrompt(id) {
+            const prompt = prompts.find(p => p.id === id);
+            if (!prompt) return;
+            
+            editingId = id;
+            document.getElementById('promptTitle').value = prompt.title;
+            document.getElementById('promptText').value = prompt.prompt;
+            document.getElementById('promptCategory').value = prompt.category;
+            document.getElementById('promptTags').value = prompt.tags;
+            document.getElementById('formTitle').textContent = 'Edit Prompt';
+            document.getElementById('formContainer').classList.remove('hidden');
+            document.getElementById('promptTitle').focus();
+        }
+        
+        // Delete prompt
+        function deletePrompt(id) {
+            if (!confirm('Delete this prompt?')) return;
+            
+            prompts = prompts.filter(p => p.id !== id);
+            saveToStorage();
+            renderPrompts();
+        }
+        
+        // Copy prompt
+        function copyPrompt(id) {
+            const prompt = prompts.find(p => p.id === id);
+            if (!prompt) return;
+            
+            navigator.clipboard.writeText(prompt.prompt).then(() => {
+                const btn = event.target.closest('.icon-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✓';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+        
+        // Render prompts
+        function renderPrompts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            
+            const filtered = prompts.filter(p => {
+                const matchesSearch = p.title.toLowerCase().includes(searchTerm) ||
+                                    p.prompt.toLowerCase().includes(searchTerm) ||
+                                    p.tags.toLowerCase().includes(searchTerm);
+                const matchesCategory = category === 'All' || p.category === category;
+                return matchesSearch && matchesCategory;
+            });
+            
+            const container = document.getElementById('promptsList');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="empty-state">No prompts found. Add your first prompt to get started!</div>';
+            } else {
+                container.innerHTML = filtered.map(p => `
+                    <div class="prompt-card">
+                        <div class="prompt-header">
+                            <div class="prompt-title">
+                                <h3>${escapeHtml(p.title)}</h3>
+                                <div class="tags">
+                                    <span class="tag tag-category">${escapeHtml(p.category)}</span>
+                                    ${p.tags ? p.tags.split(',').map(tag => 
+                                        `<span class="tag tag-normal">${escapeHtml(tag.trim())}</span>`
+                                    ).join('') : ''}
+                                </div>
+                            </div>
+                            <div class="prompt-actions">
+                                <button class="icon-btn btn-copy" onclick="copyPrompt(${p.id})" title="Copy">📋</button>
+                                <button class="icon-btn btn-edit" onclick="editPrompt(${p.id})" title="Edit">✏️</button>
+                                <button class="icon-btn btn-delete" onclick="deletePrompt(${p.id})" title="Delete">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="prompt-text">${escapeHtml(p.prompt)}</div>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('statsText').textContent = 
+                `Total Prompts: ${prompts.length} | Showing: ${filtered.length}`;
+        }
+        
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
